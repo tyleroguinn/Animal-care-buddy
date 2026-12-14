@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Animal Care Buddy">
+<meta name="theme-color" content="#c92f1c">
+<title>Animal Care Buddy</title>
+<meta name="claude:search" content="A phone and tablet pet first-aid and care reference for dogs and cats. It has a CPR rhythm coach with a 30:2 progress ring, a tap counter for heart and breathing rates, illustrated normal vital signs and gum colors, toxic foods and plants, emergency warning signs and core care knowledge, each with its veterinary source. Styled like an iPhone app with bold colored, illustrated headers for each tab and a frosted bottom tab bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f4,#141216);--card:light-dark(#ffffff,#211e24);--card2:light-dark(#fdeee7,#2a252c);--ink:light-dark(#22191a,#f6efe9);--mute:light-dark(#6e5f5a,#b9ada6);--line:light-dark(#f0ddd4,#37313a);--red:#c92f1c;--blue:#2368d6;--plum:#6b2f7a;--amber:#c76a00;--teal:#0d6d74;--ok:light-dark(#1d7a4c,#63d6a0);--warn:light-dark(#b45f00,#ffb65c);--bad:light-dark(#c92f1c,#ff7a66);--shadow:0 1px 2px rgb(60 20 10/.06),0 8px 24px rgb(60 20 10/.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,-apple-system,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fredoka,-apple-system,system-ui,sans-serif;line-height:1.05;margin:0 0 .35em;font-weight:600}
+h1{font-size:clamp(36px,8vw,52px)}h2{font-size:clamp(26px,5vw,34px)}h3{font-size:21px}
+p{margin:0 0 .8em}a{color:var(--blue)}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:16px;border:0;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+.view{display:none}.view.on{display:block;animation:fade .25s ease-out}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
+section{padding:28px 0}
+.band{color:#fff;padding:calc(env(safe-area-inset-top) + 20px) 0 0;position:relative;overflow:hidden}
+.band .wrap{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:760px){.band .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}.band .art{padding-top:16px}}
+.band p{color:rgb(255 255 255/.88);max-width:44ch}
+.band .art svg{display:block;width:100%;height:auto;max-height:300px}
+.kicker{font:600 15px Figtree,sans-serif;color:rgb(255 255 255/.8);margin-bottom:6px}
+.curve{display:block;width:100%;height:28px;margin-top:-1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="dogHead" viewBox="0 0 120 110">
+<path d="M22 40 Q8 44 10 74 Q12 92 26 88 Q34 70 32 46z" fill="#8a5a36"/>
+<path d="M98 40 Q112 44 110 74 Q108 92 94 88 Q86 70 88 46z" fill="#8a5a36"/>
+<path d="M60 12 C88 12 98 34 96 56 C94 82 80 100 60 100 C40 100 26 82 24 56 C22 34 32 12 60 12z" fill="#e3a868"/>
+<path d="M60 52 C76 52 84 64 84 76 C84 92 72 100 60 100 C48 100 36 92 36 76 C36 64 44 52 60 52z" fill="#fbe3c4"/>
+<path d="M50 26 Q60 20 70 26 Q66 40 60 46 Q54 40 50 26z" fill="#fbe3c4"/>
+<circle cx="44" cy="50" r="5.5" fill="#2a1a12"/><circle cx="76" cy="50" r="5.5" fill="#2a1a12"/>
+<circle cx="45.8" cy="48" r="1.8" fill="#fff"/><circle cx="77.8" cy="48" r="1.8" fill="#fff"/>
+<path d="M52 68 Q60 62 68 68 Q66 76 60 77 Q54 76 52 68z" fill="#2a1a12"/>
+<path d="M60 77 V83 M60 83 Q53 90 47 85 M60 83 Q67 90 73 85" stroke="#2a1a12" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M57 87 Q60 97 63 87z" fill="#ef6f7c"/>
+</symbol>
+<symbol id="catHead" viewBox="0 0 120 110">
+<path d="M18 50 L22 6 L50 28z" fill="#f2a25a"/><path d="M102 50 L98 6 L70 28z" fill="#f2a25a"/>
+<path d="M24 40 L26 18 L40 30z" fill="#f7c9c0"/><path d="M96 40 L94 18 L80 30z" fill="#f7c9c0"/>
+<ellipse cx="60" cy="62" rx="46" ry="40" fill="#f2a25a"/>
+<path d="M60 24 v14 M48 26 l4 12 M72 26 l-4 12" stroke="#c96b25" stroke-width="5" stroke-linecap="round"/>
+<path d="M14 62 h12 M16 72 l10 -3 M106 62 h-12 M104 72 l-10 -3" stroke="#c96b25" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="60" cy="80" rx="22" ry="17" fill="#fff1e6"/>
+<ellipse cx="42" cy="60" rx="7" ry="8.5" fill="#8fc46a"/><ellipse cx="78" cy="60" rx="7" ry="8.5" fill="#8fc46a"/>
+<ellipse cx="42" cy="60" rx="2.6" ry="7" fill="#1d1d1d"/><ellipse cx="78" cy="60" rx="2.6" ry="7" fill="#1d1d1d"/>
+<path d="M55 74 h10 l-5 6z" fill="#e5707f"/>
+<path d="M60 80 v4 M60 84 Q55 89 51 86 M60 84 Q65 89 69 86" stroke="#4a2a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M36 80 L6 76 M36 85 L8 90 M84 80 L114 76 M84 85 L112 90" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+</symbol>
+<symbol id="dogCore" viewBox="0 0 320 170" overflow="visible">
+<ellipse cx="168" cy="160" rx="150" ry="7" fill="#000" opacity=".12"/>
+<path d="M72 96 C44 92 24 74 18 52" stroke="#2a1a12" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M72 96 C44 92 24 74 18 52" stroke="#c98a52" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M112 130 L66 152" stroke="#2a1a12" stroke-width="17" stroke-linecap="round"/><path d="M112 130 L66 152" stroke="#c98a52" stroke-width="12" stroke-linecap="round"/>
+<path d="M224 134 L266 156" stroke="#2a1a12" stroke-width="17" stroke-linecap="round"/><path d="M224 134 L266 156" stroke="#c98a52" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="165" cy="104" rx="98" ry="42" fill="#e3a868" stroke="#2a1a12" stroke-width="2.5"/>
+<path d="M94 126 Q165 156 246 126 Q228 144 165 145 Q106 145 94 126z" fill="#fbe3c4"/>
+<path d="M246 86 C254 62 290 58 304 72 C316 82 318 98 306 106 C292 114 262 112 250 104z" fill="#e3a868" stroke="#2a1a12" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M294 86 C306 84 318 90 316 98 C312 106 298 106 290 100z" fill="#fbe3c4"/>
+<circle cx="314" cy="90" r="4.5" fill="#2a1a12"/>
+<path d="M274 78 q6 5 12 0" stroke="#2a1a12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M262 70 C250 70 244 90 252 104 C262 104 270 88 268 74z" fill="#8a5a36" stroke="#2a1a12" stroke-width="2.5" stroke-linejoin="round"/>
+</symbol>
+<symbol id="legF" viewBox="0 0 320 170" overflow="visible"><path d="M236 120 L292 146" stroke="#2a1a12" stroke-width="18" stroke-linecap="round"/><path d="M236 120 L292 146" stroke="#e3a868" stroke-width="13" stroke-linecap="round"/><ellipse cx="297" cy="148" rx="12" ry="7" fill="#fbe3c4" stroke="#2a1a12" stroke-width="2.5"/></symbol>
+<symbol id="legFB" viewBox="0 0 320 170" overflow="visible"><path d="M238 116 L210 136 L250 152" stroke="#2a1a12" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M238 116 L210 136 L250 152" stroke="#e3a868" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="255" cy="153" rx="12" ry="7" fill="#fbe3c4" stroke="#2a1a12" stroke-width="2.5"/></symbol>
+<symbol id="legB" viewBox="0 0 320 170" overflow="visible"><path d="M104 116 L44 138" stroke="#2a1a12" stroke-width="20" stroke-linecap="round"/><path d="M104 116 L44 138" stroke="#e3a868" stroke-width="15" stroke-linecap="round"/><ellipse cx="38" cy="140" rx="12" ry="7" fill="#fbe3c4" stroke="#2a1a12" stroke-width="2.5"/></symbol>
+<symbol id="legBU" viewBox="0 0 320 170" overflow="visible"><path d="M104 108 L84 48" stroke="#2a1a12" stroke-width="20" stroke-linecap="round"/><path d="M104 108 L84 48" stroke="#e3a868" stroke-width="15" stroke-linecap="round"/><ellipse cx="82" cy="42" rx="8" ry="12" fill="#fbe3c4" stroke="#2a1a12" stroke-width="2.5"/></symbol>
+<symbol id="hands" viewBox="0 0 80 120" overflow="visible">
+<path d="M24 -60 H56 V72 H24z" fill="#2f4a7d" stroke="#2a1a12" stroke-width="2.5"/>
+<rect x="2" y="84" width="76" height="18" rx="9" fill="#f2b993" stroke="#2a1a12" stroke-width="2.5"/>
+<rect x="10" y="68" width="62" height="19" rx="9.5" fill="#e9a37f" stroke="#2a1a12" stroke-width="2.5"/>
+<path d="M24 72 v12 M36 70 v14 M48 70 v14 M60 72 v12" stroke="#2a1a12" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="gumHead" viewBox="0 0 240 150" overflow="visible">
+<path d="M36 40 C14 44 8 88 26 112 C42 108 52 76 50 48z" fill="#8a5a36" stroke="#2a1a12" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M30 70 C30 26 100 12 150 28 C182 38 208 48 226 66 C238 80 232 100 214 104 L150 110 C110 122 60 124 40 108 C32 98 30 86 30 70z" fill="#e3a868" stroke="#2a1a12" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M60 40 C20 50 14 92 34 110 C48 104 56 74 56 50z" fill="#8a5a36" stroke="#2a1a12" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="124" cy="48" rx="7" ry="8" fill="#2a1a12"/><circle cx="126" cy="45" r="2.2" fill="#fff"/>
+<path d="M214 60 C226 56 238 64 236 74 C232 82 220 82 214 76z" fill="#2a1a12"/>
+<path d="M104 96 Q160 84 226 92 L224 104 Q160 104 106 108z" fill="currentColor" stroke="#2a1a12" stroke-width="2"/>
+<path d="M118 106 l5 12 l5 -12 M140 105 l4 10 l4 -10 M160 104 l4 10 l4 -10 M180 104 l4 10 l4 -10 M200 104 l4 9 l4 -9" fill="#fffaf2" stroke="#2a1a12" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M98 94 Q160 70 228 84" fill="none" stroke="#2a1a12" stroke-width="11" stroke-linecap="round"/><path d="M98 94 Q160 70 228 84" fill="none" stroke="#d99a62" stroke-width="7" stroke-linecap="round"/>
+<path d="M96 116 Q160 142 222 108" fill="none" stroke="#2a1a12" stroke-width="13" stroke-linecap="round"/><path d="M96 116 Q160 142 222 108" fill="none" stroke="#e3a868" stroke-width="8.5" stroke-linecap="round"/>
+</symbol>
+<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#c92f1c"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2368d6"/></marker>
+<symbol id="mouth" viewBox="0 0 160 100">
+<path d="M10 44 Q40 8 100 12 Q140 14 150 34 Q156 52 140 60 L60 70 Q24 70 10 44z" fill="#cf9560"/>
+<circle cx="146" cy="30" r="10" fill="#2a1a12"/>
+<path d="M28 50 Q70 38 132 46 L134 58 Q80 62 30 60z" fill="currentColor"/>
+<path d="M40 58 l5 14 l5 -14 M62 58 l4 10 l4 -10 M80 57 l4 10 l4 -10 M98 56 l4 10 l4 -10 M116 55 l4 9 l4 -9" fill="#fffaf2" stroke="#b9a68a" stroke-width="1.2"/>
+<path d="M24 52 Q70 32 136 42" fill="none" stroke="#a46b3c" stroke-width="4" stroke-linecap="round"/>
+<path d="M58 6 Q70 18 72 40" stroke="#f5c7a3" stroke-width="12" fill="none" stroke-linecap="round"/>
+<ellipse cx="72" cy="44" rx="7" ry="5" fill="#fff" opacity=".7"/>
+<path d="M30 70 Q80 94 140 64" fill="none" stroke="#cf9560" stroke-width="12" stroke-linecap="round"/>
+</symbol>
+</defs>
+</svg>
+
+<style>
+#emergency .band{background:linear-gradient(160deg,#d8371f,#b52412)}
+:root[data-theme=dark] #emergency .band{background:linear-gradient(160deg,#a52715,#741508)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #emergency .band{background:linear-gradient(160deg,#a52715,#741508)}}
+.calls{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:14px}
+.calls a{display:flex;gap:12px;align-items:center;background:rgb(255 255 255/.14);color:#fff;text-decoration:none;border-radius:18px;padding:12px 14px;border:1px solid rgb(255 255 255/.22)}
+.calls a svg{flex:none;width:38px;height:38px;border-radius:12px;background:#fff;padding:8px}
+.calls b{display:block;font:600 19px Fredoka,sans-serif;letter-spacing:.2px}.calls small{font-size:13px;color:rgb(255 255 255/.8)}
+.coach{position:relative;margin-top:6px}
+.coachpanel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:rgb(0 0 0/.18);border-radius:26px;padding:14px 16px;margin:4px 0 0}
+.ring{width:108px;height:108px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 34px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.ring b small{display:block;font:600 11px Figtree,sans-serif;opacity:.8;margin-top:-26px}
+.go{background:#fff;color:#b52412;font:700 18px Figtree,sans-serif;padding:12px 22px;width:100%;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+.go[aria-pressed=true]{background:#2a1214;color:#fff}
+.beatlbl{font-size:15px;color:rgb(255 255 255/.92);margin:0 0 10px;min-height:46px}
+.pushg.hit{animation:push .32s ease-out}
+@keyframes push{0%{transform:translateY(6px)}100%{transform:none}}
+</style>
+<div id="emergency" class="view on">
+<header class="band"><div class="wrap">
+<div>
+<div class="kicker">Dogs &amp; cats · vet-checked</div>
+<h1>Animal Care Buddy</h1>
+<p>If a pet is in trouble, call a vet and start driving there while you help it.</p>
+<div class="calls">
+<a href="tel:18884264435"><svg viewBox="0 0 24 24" fill="none" stroke="#c92f1c" stroke-width="2.4" stroke-linecap="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span><b>(888) 426-4435</b><small>ASPCA Poison Control · 24/7 · fee may apply</small></span></a>
+<a href="tel:18557647661"><svg viewBox="0 0 24 24" fill="none" stroke="#c92f1c" stroke-width="2.4" stroke-linecap="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span><b>(855) 764-7661</b><small>Pet Poison Helpline · 24/7 · fee may apply</small></span></a>
+</div>
+</div>
+<div class="art coach">
+<svg viewBox="0 0 400 294" role="img" aria-label="A person kneeling behind a dog that lies flat on its side on the ground, pressing down on the widest part of its chest with straight arms and stacked hands">
+<defs><marker id="ahw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#fff"/></marker></defs>
+<path d="M0 262 H400" stroke="#fff" stroke-width="3" opacity=".35"/>
+<g class="pushg">
+<path d="M174 76 Q205 62 236 76 L246 178 H164z" fill="#2f4a7d" stroke="#2a1a12" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="199" y="56" width="12" height="14" fill="#f2b993" stroke="#2a1a12" stroke-width="2.5"/>
+<circle cx="205" cy="38" r="22" fill="#f2b993" stroke="#2a1a12" stroke-width="2.5"/>
+<path d="M183 36 Q185 12 205 14 Q227 12 228 36 Q218 26 205 28 Q192 26 183 36z" fill="#3a2418" stroke="#2a1a12" stroke-width="2" stroke-linejoin="round"/>
+<path d="M194 44 q4 3 8 0 M208 44 q4 3 8 0 M201 52 q4 2 8 0" stroke="#2a1a12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</g>
+<use href="#dogCore" x="30" y="88" width="340" height="181"/><use href="#legB" x="30" y="88" width="340" height="181"/><use href="#legF" x="30" y="88" width="340" height="181"/>
+<g class="pushg">
+<path d="M180 80 L199 142 M230 80 L211 142" stroke="#2a1a12" stroke-width="17" stroke-linecap="round"/>
+<path d="M180 80 L199 142 M230 80 L211 142" stroke="#f2b993" stroke-width="12" stroke-linecap="round"/>
+<path d="M180 80 L187 104 M230 80 L223 104" stroke="#2a1a12" stroke-width="19" stroke-linecap="round"/>
+<path d="M180 80 L187 104 M230 80 L223 104" stroke="#2f4a7d" stroke-width="14" stroke-linecap="round"/>
+<rect x="183" y="146" width="44" height="13" rx="6.5" fill="#f2b993" stroke="#2a1a12" stroke-width="2.5"/>
+<rect x="187" y="136" width="36" height="13" rx="6.5" fill="#e9a37f" stroke="#2a1a12" stroke-width="2.5"/>
+<path d="M196 139 v7 M205 138 v8 M214 139 v7" stroke="#2a1a12" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+<path d="M150 112 v28" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#ahw)"/><path d="M260 112 v28" stroke="#fff" stroke-width="5" stroke-linecap="round" marker-end="url(#ahw)"/>
+<g font-family="Figtree,sans-serif" font-weight="700" fill="#fff" font-size="14">
+<text x="14" y="58">Arms straight,</text><text x="14" y="75">elbows locked</text>
+<path d="M118 70 L174 90" stroke="#fff" stroke-width="2" marker-end="url(#ahw)"/>
+<text x="390" y="92" text-anchor="end">Push on the</text><text x="390" y="110" text-anchor="end" fill="#ffd34d" font-size="16">widest part</text><text x="390" y="127" text-anchor="end">of the chest</text>
+</g>
+<path d="M205 164 V238 M197 164 h16 M197 238 h16" stroke="#ffd34d" stroke-width="3.5" stroke-dasharray="7 5" stroke-linecap="round"/>
+<path d="M205 164 V238" stroke="#ffd34d" stroke-width="3.5" stroke-dasharray="7 5"/>
+<path d="M346 134 L218 196" stroke="#ffd34d" stroke-width="2.5" marker-end="url(#ahy)"/>
+<defs><marker id="ahy" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ffd34d"/></marker></defs>
+<g font-family="Figtree,sans-serif" font-weight="700" fill="#fff" font-size="14">
+<text x="200" y="288" text-anchor="middle">Dog lying flat on its side, on the ground</text>
+</g>
+</svg>
+
+<div class="coachpanel" aria-live="polite">
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgb(255 255 255/.2)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><b id="beat">30:2</b></div>
+<div><p class="beatlbl" id="beatlbl">CPR rhythm coach. Clicks 110 times a minute and tells you when to breathe.</p><button class="go" id="go" aria-pressed="false">Start CPR beat</button></div>
+</div>
+</div>
+</div>
+<svg class="curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H100 V0 Q50 14 0 0z" fill="#b52412"/></svg>
+</header>
+</div>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.steps li{counter-increment:s;background:var(--card);border-radius:22px;padding:16px 18px 16px 70px;position:relative;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:14px;background:var(--red);color:#fff;font:600 21px/40px Fredoka,sans-serif;text-align:center}
+.steps b{display:block;font:600 19px Fredoka,sans-serif;margin-bottom:2px}
+.chests{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:14px 0 0}
+.chests figure{margin:0;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.chests svg{display:block;width:100%;height:auto;background:var(--card2)}
+.chests figcaption{padding:12px 16px 16px;font-size:15px;color:var(--mute)}
+.chests figcaption b{display:block;color:var(--ink);font:600 18px Fredoka,sans-serif}
+.duo{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.heat{border-top:6px solid var(--red)}
+.heat b{font:600 19px Fredoka,sans-serif;display:block;margin-bottom:4px}
+</style>
+<style>
+.demo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-top:14px}
+.demo figure{margin:0;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.demo svg{display:block;width:100%;height:auto;background:var(--card2);padding:4px 6px}
+.demo figcaption{padding:14px 18px 18px;font-size:16px;color:var(--mute)}
+.demo figcaption>b:first-child{display:flex;align-items:center;gap:10px;font:600 20px Fredoka,sans-serif;color:var(--ink);margin-bottom:4px}
+.demo figcaption i{font-style:normal;width:32px;height:32px;border-radius:11px;background:var(--red);color:#fff;display:grid;place-items:center;font:600 18px Fredoka,sans-serif;flex:none}
+.k{color:var(--ink)}
+.lb{font:700 14px Figtree,sans-serif;fill:var(--ink)}.lr{fill:var(--bad)}
+.ld{stroke:var(--ink);stroke-width:2;fill:none}.ld.r{stroke:#c92f1c}
+#vitals .demo figcaption i{background:var(--blue)}
+.gums svg{padding:0}
+</style>
+<div class="view on" data-also="emergency">
+<section><div class="wrap">
+<h2>CPR, step by step</h2>
+<p style="color:var(--mute)">Based on the 2024 RECOVER vet CPR guidelines. Send a helper for the car while you start.</p>
+<div class="demo">
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#dogCore" y="16" width="320" height="170"/><use href="#legB" y="16" width="320" height="170"/><use href="#legF" y="16" width="320" height="170"/>
+<circle cx="165" cy="118" r="34" fill="none" stroke="#c92f1c" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="165" y="124" text-anchor="middle" class="lb" style="font-size:30px;fill:#c92f1c">?</text>
+<text x="8" y="22" class="lb">Chest rising?</text>
+<text x="312" y="22" text-anchor="end" class="lb">Say its name, touch it</text><path d="M290 28 L290 66" class="ld" marker-end="url(#ah)"/>
+</svg><figcaption><b><i>1</i>Check</b>If it doesn't respond and its chest isn't rising, start CPR right away. Don't spend time searching for a pulse.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><path d="M0 184 H320" stroke="var(--mute)" stroke-width="3"/><use href="#dogCore" y="14" width="320" height="170"/><use href="#legB" y="14" width="320" height="170"/><use href="#legF" y="14" width="320" height="170"/>
+<text x="8" y="22" class="lb">Right side down</text><path d="M60 30 V96" class="ld" marker-end="url(#ah)"/>
+<text x="312" y="22" text-anchor="end" class="lb">Head &amp; neck in line</text><path d="M246 90 L316 90" stroke="#2368d6" stroke-width="3" stroke-dasharray="6 5"/>
+</svg><figcaption><b><i>2</i>Position</b>Lay most dogs and cats on their <b class="k">right side</b>, so you're looking at the left side of the chest. Barrel-chested dogs like bulldogs go on their back.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#dogCore" y="16" width="320" height="170"/><use href="#legB" y="16" width="320" height="170"/><use href="#legFB" y="16" width="320" height="170"/>
+<circle cx="204" cy="128" r="15" fill="#c92f1c" opacity=".25"/><circle cx="204" cy="128" r="8" fill="#c92f1c" stroke="#fff" stroke-width="2.5"/>
+<circle cx="150" cy="120" r="15" fill="#2368d6" opacity=".25"/><circle cx="150" cy="120" r="8" fill="#2368d6" stroke="#fff" stroke-width="2.5"/>
+<text x="8" y="22" class="lb" style="fill:#2368d6">Most dogs:</text><text x="8" y="38" class="lb" style="fill:#2368d6">widest part</text><path d="M70 44 L142 112" stroke="#2368d6" stroke-width="2" fill="none" marker-end="url(#ahb)"/>
+<text x="312" y="22" text-anchor="end" class="lb lr">Cats, small dogs,</text><text x="312" y="38" text-anchor="end" class="lb lr">narrow chests: heart</text><path d="M262 44 L212 120" class="ld r" marker-end="url(#ah)"/>
+<text x="312" y="192" text-anchor="end" class="lb">front leg folded back</text>
+</svg><figcaption><b><i>3</i>Pick your spot</b><b class="k">Most dogs:</b> push on the widest part of the chest. <b class="k">Cats, small dogs and deep, narrow-chested dogs</b> like greyhounds: push over the heart. To find it, fold the top front leg back. The heart is where the elbow touches the chest.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#dogCore" y="16" width="320" height="170"/><use href="#legB" y="16" width="320" height="170"/><use href="#legF" y="16" width="320" height="170"/>
+<use href="#hands" x="133" y="-4" width="64" height="96"/>
+<path d="M212 24 V64" stroke="#c92f1c" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="226" y="30" class="lb lr">Push</text><text x="226" y="48" class="lb">⅓–½ deep</text><text x="226" y="64" class="lb">110 a minute</text>
+<text x="8" y="22" class="lb">Arms straight,</text><text x="8" y="38" class="lb">shoulders over</text><text x="8" y="54" class="lb">your hands</text>
+</svg><figcaption><b><i>4</i>Push hard &amp; fast</b>Stack your hands and lock your elbows. Push the chest in by <b class="k">⅓ to ½ of its width</b>, 100–120 times a minute, and let it spring all the way back.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#dogCore" x="-535" y="-112" width="800" height="425"/>
+<rect x="194" y="84" width="34" height="84" rx="16" fill="#f2b993" stroke="#2a1a12" stroke-width="2.5"/><path d="M198 106 h26 M198 124 h26 M198 142 h26" stroke="#2a1a12" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M316 100 H268" stroke="#2368d6" stroke-width="5" stroke-linecap="round" marker-end="url(#ahb)"/><path d="M316 78 Q296 80 270 92" stroke="#2368d6" stroke-width="3.5" fill="none" stroke-linecap="round" marker-end="url(#ahb)" opacity=".6"/>
+<text x="312" y="22" text-anchor="end" class="lb" style="fill:#2368d6">Blow into nose</text>
+<text x="8" y="190" class="lb">Hold the mouth shut</text><path d="M152 182 L190 156" class="ld" marker-end="url(#ah)"/>
+</svg><figcaption><b><i>5</i>Breathe</b>After every 30 pushes, hold the mouth shut, keep the neck straight, and blow into the nose until the <b class="k">chest rises</b>. Give 2 breaths, then go back to pushing.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true">
+<text x="80" y="24" text-anchor="middle" class="lb">Before</text><text x="316" y="24" text-anchor="end" class="lb lr">Pushing</text>
+<ellipse cx="80" cy="120" rx="56" ry="50" fill="#e3a868" stroke="#2a1a12" stroke-width="2.5"/><circle cx="80" cy="128" r="12" fill="#c92f1c"/>
+<path d="M146 70 V170 M140 70 h12 M140 170 h12" stroke="var(--ink)" stroke-width="2"/><text x="146" y="186" text-anchor="middle" class="lb" style="font-size:12px">full width</text>
+<ellipse cx="232" cy="120" rx="56" ry="50" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M176 132 C176 104 204 96 232 96 C260 96 288 104 288 132 C288 156 262 170 232 170 C202 170 176 156 176 132z" fill="#e3a868" stroke="#2a1a12" stroke-width="2.5"/><circle cx="232" cy="136" r="11" fill="#c92f1c"/>
+<use href="#hands" x="200" y="16" width="64" height="96" style="transform-box:fill-box"/>
+<path d="M302 70 V96 M296 70 h12 M296 96 h12" stroke="#c92f1c" stroke-width="3"/><text x="300" y="186" text-anchor="middle" class="lb lr">⅓–½</text><path d="M300 172 V104" stroke="#c92f1c" stroke-width="1.5" stroke-dasharray="3 3"/>
+</svg><figcaption><b><i>?</i>How deep?</b>Push the chest in by <b class="k">a third to a half</b> of its width. It takes real force on a big dog. On cats and small dogs, don't go past half.</figcaption></figure>
+</div>
+
+
+<h2 style="margin-top:34px">Where your hands go</h2>
+<div class="demo">
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#dogCore" y="16" width="320" height="170"/><use href="#legB" y="16" width="320" height="170"/><use href="#legF" y="16" width="320" height="170"/>
+<circle cx="165" cy="120" r="26" fill="#c92f1c" opacity=".2"/><circle cx="165" cy="120" r="12" fill="#c92f1c" stroke="#fff" stroke-width="3"/><path d="M165 40 V96" stroke="#c92f1c" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="175" y="34" class="lb lr">Push here</text>
+</svg><figcaption><b>Round chest</b>Labradors and most dogs: on the side, push on the <b class="k">widest part of the chest</b>.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><g style="filter:grayscale(.85) brightness(1.08)"><use href="#dogCore" y="16" width="320" height="170"/><use href="#legB" y="16" width="320" height="170"/><use href="#legFB" y="16" width="320" height="170"/></g>
+<circle cx="204" cy="128" r="22" fill="#c92f1c" opacity=".2"/><circle cx="204" cy="128" r="11" fill="#c92f1c" stroke="#fff" stroke-width="3"/><path d="M204 40 V104" stroke="#c92f1c" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="194" y="34" text-anchor="end" class="lb lr">Push over the heart</text>
+</svg><figcaption><b>Deep, narrow chest</b>Greyhounds and similar dogs: on the side, push <b class="k">right over the heart</b>.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><path d="M0 184 H320" stroke="var(--mute)" stroke-width="3"/>
+<g stroke-linecap="round"><g stroke="#2a1a12" stroke-width="18"><path d="M112 120 L96 64"/><path d="M136 114 L128 58"/><path d="M196 112 L206 56"/><path d="M218 118 L236 64"/></g><g stroke="#e6d6bf" stroke-width="13"><path d="M112 120 L96 64"/><path d="M136 114 L128 58"/><path d="M196 112 L206 56"/><path d="M218 118 L236 64"/></g></g>
+<g fill="#fbf3e8" stroke="#2a1a12" stroke-width="2.5"><ellipse cx="95" cy="58" rx="8" ry="11"/><ellipse cx="127" cy="52" rx="8" ry="11"/><ellipse cx="207" cy="50" rx="8" ry="11"/><ellipse cx="237" cy="58" rx="8" ry="11"/></g>
+<ellipse cx="166" cy="144" rx="96" ry="38" fill="#efe3d2" stroke="#2a1a12" stroke-width="2.5"/><path d="M90 136 Q166 104 244 136 Q166 122 90 136z" fill="#fbf3e8"/>
+<path d="M248 132 C256 112 296 112 304 134 C310 156 290 172 268 170 C250 168 242 150 248 132z" fill="#efe3d2" stroke="#2a1a12" stroke-width="2.5"/><path d="M272 150 q8 4 16 0" stroke="#2a1a12" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="296" cy="140" rx="5" ry="4" fill="#2a1a12"/>
+<circle cx="200" cy="118" r="20" fill="#c92f1c" opacity=".25"/><circle cx="200" cy="118" r="10" fill="#c92f1c" stroke="#fff" stroke-width="3"/>
+<text x="166" y="22" text-anchor="middle" class="lb">On its back · paws up</text><text x="6" y="90" class="lb lr">Breastbone</text><path d="M60 98 L186 116" class="ld r" marker-end="url(#ah)"/>
+</svg><figcaption><b>Barrel chest</b>Bulldogs and similar dogs: lay it <b class="k">on its back</b> and push straight down on the breastbone.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true">
+<path d="M70 120 C40 116 24 96 30 74" stroke="#2a1a12" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M70 120 C40 116 24 96 30 74" stroke="#f2a25a" stroke-width="9" fill="none" stroke-linecap="round"/>
+<ellipse cx="146" cy="124" rx="82" ry="38" fill="#f2a25a" stroke="#2a1a12" stroke-width="2.5"/>
+<path d="M110 90 v64 M134 86 v74 M158 86 v74" stroke="#c96b25" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<path d="M216 96 L222 62 L238 86z M256 92 L270 62 L272 96z" fill="#f2a25a" stroke="#2a1a12" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="250" cy="110" r="30" fill="#f2a25a" stroke="#2a1a12" stroke-width="2.5"/><path d="M244 106 q6 4 12 0" stroke="#2a1a12" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M272 116 l6 3 -6 3z" fill="#e5707f"/>
+<path d="M178 170 C176 182 230 184 232 168 L236 104" stroke="#2a1a12" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M178 170 C176 182 230 184 232 168 L236 104" stroke="#f2b993" stroke-width="17" fill="none" stroke-linecap="round"/>
+<path d="M232 104 C226 88 200 84 190 96" stroke="#2a1a12" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M232 104 C226 88 200 84 190 96" stroke="#f2b993" stroke-width="12" fill="none" stroke-linecap="round"/>
+<circle cx="192" cy="110" r="9" fill="#c92f1c" stroke="#fff" stroke-width="2.5"/>
+<text x="8" y="26" class="lb">Thumb on top,</text><text x="8" y="42" class="lb lr">over the heart</text><path d="M110 40 L182 96" class="ld r" marker-end="url(#ah)"/>
+<text x="8" y="192" class="lb">Fingers underneath</text><path d="M140 186 L176 178" class="ld" marker-end="url(#ah)"/>
+</svg><figcaption><b>Cats &amp; small dogs</b>Wrap one hand around the chest, <b class="k">thumb on top over the heart</b> and fingers underneath, and squeeze.</figcaption></figure>
+</div>
+
+<p class="src">Sources: 2024 RECOVER CPR Guidelines (J Vet Emerg Crit Care) · Cornell University College of Veterinary Medicine · American Heart Association News, Apr 2025</p>
+
+<h2 style="margin-top:34px">Heatstroke</h2>
+<div class="duo">
+<div class="card heat"><b>Watch for</b>Heavy panting that won't stop, bright red, purple, blue or gray gums, gums slow to turn pink again (over 2 seconds), drooling, vomiting, wobbling or collapse. Cats show it less clearly.</div>
+<div class="card heat"><b>Do this</b>Move it somewhere cool, wet it with cool (not ice-cold) water, put a fan on it, and drive to an emergency vet. Go even if it seems better, because damage can show up hours later.</div>
+</div>
+<p class="src">Sources: BluePearl Pet Hospital · Royal Veterinary College · Animal Medical Center (NY)</p>
+</div></section>
+</div>
+
+<style>
+#vitals .band{background:linear-gradient(160deg,#2a74e0,#1b4fb0)}
+.seg{display:inline-flex;background:var(--card2);border-radius:14px;padding:4px;margin:6px 0 14px}
+.seg button{padding:8px 22px;border-radius:11px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.vgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.vcard{background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;align-items:center}
+.vcard .ic{grid-row:span 2;width:48px;height:48px;border-radius:15px;display:grid;place-items:center}
+.vcard .ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vcard .nm{font-size:15px;color:var(--mute)}
+.vcard .val{font:600 28px Fredoka,sans-serif;line-height:1.1}.vcard .val small{font:500 14px Figtree,sans-serif;color:var(--mute);margin-left:4px}
+.track{grid-column:1/-1;height:10px;border-radius:99px;background:var(--line);position:relative;margin-top:10px}
+.track i{position:absolute;top:0;bottom:0;border-radius:99px}
+.ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.counter{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.counter{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
+.picks{display:flex;gap:10px;flex-wrap:wrap}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 12px}
+.tapwrap{display:grid;place-items:center}
+.tap{width:min(78vw,260px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4f93f2,#1b4fb0);color:#fff;font:600 30px Fredoka,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;position:relative;box-shadow:0 14px 34px rgb(27 79 176/.35);transition:transform .08s}
+.tap:active{transform:scale(.96)}
+.tap svg{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);transform:rotate(-90deg);pointer-events:none}
+.tap small{display:block;font:500 15px Figtree,sans-serif;opacity:.9;margin-top:4px}
+.result{font:600 22px Fredoka,sans-serif;min-height:30px;margin:14px 0 0}
+.gums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:14px}
+.gums figure{margin:0;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.gums svg{display:block;width:100%;height:auto;background:var(--card2);padding:10px 14px 0}
+.gums figcaption{padding:10px 16px 16px;font-size:15px;color:var(--mute)}
+.gums figcaption b{display:flex;align-items:center;gap:8px;font:600 18px Fredoka,sans-serif;color:var(--ink)}
+.gums figcaption b i{width:12px;height:12px;border-radius:50%}
+</style>
+<div id="vitals" class="view">
+<header class="band"><div class="wrap">
+<div><div class="kicker">Vital signs</div><h1>Know what's normal</h1><p>Check while the animal is calm and resting. Practice on healthy pets so you know their usual numbers before anything goes wrong.</p></div>
+<div class="art"><svg viewBox="0 0 400 250" role="img" aria-label="An orange tabby cat sitting in front of a heartbeat line">
+<path d="M0 120 H120 L140 80 L162 168 L186 50 L206 140 L222 120 H400" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/>
+<ellipse cx="236" cy="240" rx="110" ry="10" fill="#000" opacity=".2"/>
+<path d="M300 226 C360 230 384 196 360 168 C348 154 330 162 340 176 C352 194 330 210 296 206z" fill="#e08c44"/>
+<path d="M170 240 C150 200 164 136 236 132 C308 136 322 200 302 240z" fill="#f2a25a"/>
+<path d="M200 168 Q236 150 272 168 M196 196 Q236 178 276 196" stroke="#c96b25" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M210 240 C206 196 266 196 262 240z" fill="#fff1e6"/>
+<g fill="#fff1e6"><ellipse cx="204" cy="238" rx="18" ry="9"/><ellipse cx="268" cy="238" rx="18" ry="9"/></g>
+<use href="#catHead" x="166" y="28" width="140" height="128"/>
+<circle cx="88" cy="66" r="22" fill="#fff" opacity=".16"/><path d="M80 66 q8 -10 16 0 q-8 12 -16 0" fill="#fff" opacity=".8"/>
+</svg></div>
+</div><svg class="curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H100 V0 Q50 14 0 0z" fill="#1b4fb0"/></svg></header>
+<section><div class="wrap">
+<div class="seg" role="group" aria-label="Species"><button id="sp-dog" aria-pressed="true">Dog</button><button id="sp-cat" aria-pressed="false">Cat</button></div>
+<div class="vgrid" id="vbars"></div>
+<p class="src">Ranges from the ASPCA's normal temperature, pulse and breathing chart (2026). Other vet sources give somewhat wider ranges. BluePearl, for example, lists cats at 140–180 bpm at home. Sources also differ on whether 100°F counts as normal or slightly low. Excitement, heat and stress raise all three numbers. When a number seems off, call your vet.</p>
+
+<h2 style="margin-top:34px">How to check</h2>
+<div class="demo">
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#dogCore" y="16" width="320" height="170"/><use href="#legB" y="16" width="320" height="170"/><use href="#legFB" y="16" width="320" height="170"/>
+<path d="M186 124 C186 112 196 108 224 110 C236 112 238 126 226 130 L192 134 C186 134 186 130 186 124z" fill="#f2b993" stroke="#2a1a12" stroke-width="2.5"/><path d="M200 112 v20 M210 111 v21 M220 111 v20" stroke="#2a1a12" stroke-width="1.6"/>
+<path d="M166 50 q8-10 16 0 q8-10 16 0 q0 12-16 22 q-16-10-16-22z" fill="#c92f1c"/><text x="206" y="56" class="lb lr">thump-thump</text><path d="M182 76 L204 106" class="ld r" marker-end="url(#ah)"/>
+<text x="8" y="22" class="lb">Flat hand where the</text><text x="8" y="38" class="lb">elbow meets the chest</text>
+</svg><figcaption><b><i>♥</i>Heart rate</b>Fold the front leg back and lay your hand flat over the heart. Count beats for <b class="k">15 seconds × 4</b>.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#dogCore" y="16" width="320" height="170"/><use href="#legBU" y="16" width="320" height="170"/><use href="#legF" y="16" width="320" height="170"/>
+<path d="M200 200 L122 136" stroke="#2a1a12" stroke-width="18" stroke-linecap="round"/><path d="M200 200 L122 136" stroke="#f2b993" stroke-width="13" stroke-linecap="round"/>
+<circle cx="112" cy="128" r="14" fill="#c92f1c" opacity=".25"/><circle cx="112" cy="128" r="6" fill="#c92f1c"/>
+<text x="312" y="22" text-anchor="end" class="lb">Lift the top back leg</text>
+<text x="8" y="190" class="lb lr">Inner thigh</text><path d="M60 176 L104 136" class="ld r" marker-end="url(#ah)"/>
+</svg><figcaption><b><i>♥</i>Pulse</b>Press two fingertips gently on the <b class="k">inside of the back thigh</b>, where the leg meets the body. Count for 15 seconds × 4.</figcaption></figure>
+
+<figure><svg viewBox="0 0 320 196" aria-hidden="true"><use href="#dogCore" y="16" width="320" height="170"/><use href="#legB" y="16" width="320" height="170"/><use href="#legF" y="16" width="320" height="170"/>
+<path d="M140 66 V28" stroke="#2368d6" stroke-width="5" stroke-linecap="round" marker-end="url(#ahb)"/><path d="M190 30 V64" stroke="#2368d6" stroke-width="5" stroke-linecap="round" marker-end="url(#ahb)"/>
+<path d="M104 72 Q165 40 228 72" stroke="#2368d6" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+<text x="132" y="22" text-anchor="end" class="lb" style="fill:#2368d6">rise</text><text x="198" y="22" class="lb" style="fill:#2368d6">fall</text>
+<text x="160" y="192" text-anchor="middle" class="lb">1 rise + 1 fall = 1 breath</text>
+</svg><figcaption><b><i>≈</i>Breathing</b>Watch the side of the chest while it rests. Count breaths for <b class="k">30 seconds × 2</b>.</figcaption></figure>
+</div>
+
+<h2 style="margin-top:34px">Count it yourself</h2>
+<div class="counter">
+<div class="card">
+<p><b>Heart rate:</b> feel where the left elbow meets the chest, or the inner thigh. Tap for every beat over 15 seconds.<br><b>Breathing:</b> tap once for every rise of the chest over 30 seconds.</p>
+<div class="picks">
+<select id="cmode" aria-label="What to count"><option value="hr">Heart rate · 15 s</option><option value="rr">Breathing · 30 s</option></select>
+<select id="csize" aria-label="Animal"><option value="cat">Cat</option><option value="small">Small dog</option><option value="medium" selected>Medium dog</option><option value="large">Large dog</option></select>
+</div>
+<p class="result" id="cres"></p>
+</div>
+<div class="tapwrap"><button class="tap" id="tap"><span id="tapn">Tap</span><small id="tapsub">Timer starts on first tap</small><svg viewBox="0 0 120 120" aria-hidden="true"><circle id="tarc" cx="60" cy="60" r="56" fill="none" stroke="#2368d6" stroke-width="5" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9"/></svg></button></div>
+</div>
+
+<h2 style="margin-top:34px">Gum check, step by step</h2>
+<p style="color:var(--mute)">This shows how well blood is reaching the body. Practice it on a healthy pet first.</p>
+<div class="demo">
+<figure><svg viewBox="0 -30 240 190" aria-hidden="true"><use href="#gumHead" width="240" height="150" style="color:#f29aa6"/>
+<path d="M150 -40 L156 72" stroke="#2a1a12" stroke-width="24" stroke-linecap="round"/><path d="M150 -40 L156 72" stroke="#f2b993" stroke-width="19" stroke-linecap="round"/>
+<path d="M186 60 V24" stroke="#c92f1c" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="196" y="-10" class="lb lr">Lift</text><text x="80" y="152" class="lb">Pink gum shows</text><path d="M134 144 L160 104" class="ld" marker-end="url(#ah)"/>
+</svg><figcaption><b><i>1</i>Lift the lip</b>Gently raise the upper lip on the side until you can see the gum above the teeth.</figcaption></figure>
+
+<figure><svg viewBox="0 -30 240 190" aria-hidden="true"><use href="#gumHead" width="240" height="150" style="color:#f29aa6"/>
+<path d="M250 150 L178 102" stroke="#2a1a12" stroke-width="22" stroke-linecap="round"/><path d="M250 150 L178 102" stroke="#f2b993" stroke-width="17" stroke-linecap="round"/>
+<ellipse cx="170" cy="98" rx="11" ry="6" fill="#fff" stroke="#2a1a12" stroke-width="1.5"/>
+<text x="8" y="-10" class="lb">Press a fingertip</text><text x="8" y="6" class="lb lr">until it goes white</text><path d="M120 4 L162 92" class="ld r" marker-end="url(#ah)"/>
+</svg><figcaption><b><i>2</i>Press</b>Press one fingertip on the gum for about a second until the spot <b class="k">turns white</b>.</figcaption></figure>
+
+<figure><svg viewBox="0 -30 240 190" aria-hidden="true"><use href="#gumHead" width="240" height="150" style="color:#f29aa6"/>
+<ellipse cx="170" cy="98" rx="11" ry="6" fill="#fbd3d8" stroke="#c92f1c" stroke-width="2" stroke-dasharray="3 2"/>
+<g transform="translate(26 -6)"><circle r="20" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><path d="M0 -26 v-4 M-6 -30 h12" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M0 0 V-13 M0 0 L9 5" stroke="#c92f1c" stroke-width="3" stroke-linecap="round"/></g>
+<text x="56" y="-14" class="lb">Let go and count</text><text x="56" y="2" class="lb" style="fill:var(--ok)">Pink in 1–2 s = good</text>
+<text x="80" y="152" class="lb lr">Slower = go to the vet</text>
+</svg><figcaption><b><i>3</i>Count</b>Let go and count. Pink should come back in <b class="k">1–2 seconds</b>. Slower means poor circulation.</figcaption></figure>
+</div>
+<h3 style="margin-top:26px">What the color means</h3>
+<div class="gums" id="gums"></div>
+<p class="src">Sources: AAHA "Is this a pet emergency?" · BluePearl · DaySmart Vet</p>
+</div></section>
+</div>
+
+<style>
+#toxins .band{background:linear-gradient(160deg,#7d3a8e,#541f63)}
+.alert{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow);border:2px solid var(--plum)}
+.alert svg{width:52px;height:52px}
+.alert b{font:600 20px Fredoka,sans-serif;display:block;margin-bottom:2px}
+.tox{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:16px}
+.tox .card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start;padding:16px}
+.tox .tile{width:76px;height:76px;border-radius:22px;display:grid;place-items:center}
+.tox .tile svg{width:58px;height:58px}
+.tox h3{font-size:19px;margin:0 0 4px}
+.tox p{margin:6px 0 0;font-size:15.5px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--ink)}
+.tag.hi{background:var(--plum);color:#fff}
+</style>
+<div id="toxins" class="view">
+<header class="band"><div class="wrap">
+<div><div class="kicker">Poisons</div><h1>Toxic foods, plants &amp; meds</h1><p>Some foods that are safe for people can send a pet to the ER. These are the ones vets see most.</p></div>
+<div class="art"><svg viewBox="0 0 400 250" role="img" aria-label="A kitchen counter with chocolate, grapes and a vase of lilies, and a curious dog peeking over the edge">
+<rect x="0" y="150" width="400" height="16" fill="#3d1547" opacity=".55"/>
+<rect x="0" y="166" width="400" height="90" fill="#000" opacity=".12"/>
+<path d="M300 150 l-8 -58 h44 l-8 58z" fill="#bfe3f2" opacity=".85"/>
+<path d="M316 94 C310 60 300 40 290 30 M318 94 C322 56 336 34 350 26 M314 94 C314 70 318 52 322 40" stroke="#4d8a3a" stroke-width="4" fill="none"/>
+<g fill="#ff8a3d"><path d="M290 30 l-16 -10 l12 -4 l4 -12 l8 10 l12 -2 l-6 12z"/><path d="M350 26 l-4 -16 l10 4 l10 -6 l-2 12 l10 6 l-12 4z"/><path d="M322 40 l-8 -14 l10 0 l6 -10 l4 12 l12 2 l-10 8z"/></g>
+<g fill="#fff3a8"><circle cx="290" cy="22" r="2.5"/><circle cx="356" cy="18" r="2.5"/><circle cx="324" cy="32" r="2.5"/></g>
+<g transform="rotate(-8 90 130)"><rect x="40" y="108" width="96" height="44" rx="6" fill="#5b3220"/><path d="M40 122 h96 M40 137 h96 M64 108 v44 M88 108 v44 M112 108 v44" stroke="#7a4630" stroke-width="3"/><rect x="96" y="104" width="44" height="52" rx="4" fill="#e9e3ff"/><rect x="96" y="104" width="44" height="18" fill="#c92f1c"/></g>
+<g fill="#9b5fc0">
+<circle cx="196" cy="118" r="11"/><circle cx="216" cy="118" r="11"/><circle cx="236" cy="118" r="11"/><circle cx="206" cy="134" r="11"/><circle cx="226" cy="134" r="11"/><circle cx="216" cy="148" r="10"/></g>
+<g fill="#c99ae0" opacity=".8"><circle cx="192" cy="114" r="3"/><circle cx="212" cy="114" r="3"/><circle cx="232" cy="114" r="3"/></g>
+<path d="M216 106 q2 -14 14 -18" stroke="#5a7a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<use href="#dogHead" x="150" y="160" width="110" height="100"/>
+<g fill="#e3a868"><ellipse cx="166" cy="166" rx="14" ry="9"/><ellipse cx="244" cy="166" rx="14" ry="9"/></g>
+</svg></div>
+</div><svg class="curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H100 V0 Q50 14 0 0z" fill="#541f63"/></svg></header>
+<section><div class="wrap">
+<div class="alert"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#6b2f7a"/><path d="M26 13 v16 M26 37 v1" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+<div><b>If you think it ate something</b>Don't wait for symptoms. Take it away, note what it was and roughly how much, keep the package, and call your vet or a poison line.<br><b style="display:inline;font-size:17px">ASPCA (888) 426-4435 · Pet Poison Helpline (855) 764-7661</b></div></div>
+<div class="tox" id="toxlist"></div>
+<p class="src">Sources: ASPCA Animal Poison Control · Pet Poison Helpline · FDA "Lilies are toxic to cats" · AVMA household hazards · Banfield. These lists aren't complete. If something isn't listed, ask.</p>
+</div></section>
+</div>
+
+<style>
+#signs .band{background:linear-gradient(160deg,#e07a0a,#b25500)}
+.signs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.signs div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);font-weight:500}
+.signs svg{width:36px;height:36px}
+.lvl{display:inline-flex;align-items:center;gap:8px;font:600 15px Figtree,sans-serif;padding:6px 14px;border-radius:99px;color:#fff;margin-bottom:10px}
+</style>
+<div id="signs" class="view">
+<header class="band"><div class="wrap">
+<div><div class="kicker">Warning signs</div><h1>When to go now</h1><p>Most emergencies are easy to spot once you know what to look for. When in doubt, call the vet on your way.</p></div>
+<div class="art"><svg viewBox="0 0 400 250" role="img" aria-label="A car driving to the vet with a dog looking out the window">
+<path d="M0 222 H400" stroke="#fff" stroke-width="4" stroke-dasharray="26 18" opacity=".35"/>
+<g stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"><path d="M18 140 h44"/><path d="M8 166 h56"/><path d="M26 192 h36"/></g>
+<path d="M84 196 V150 Q86 130 110 126 L150 92 Q160 84 176 84 H272 Q290 84 300 96 L330 128 Q358 132 362 152 V196z" fill="#fff"/>
+<path d="M160 128 L184 98 H228 V128z M240 98 H272 Q282 98 288 106 L308 128 H240z" fill="#bfe1f6"/>
+<rect x="84" y="160" width="278" height="10" fill="#c92f1c"/>
+<rect x="190" y="140" width="34" height="34" rx="6" fill="#c92f1c"/><path d="M207 146 v22 M196 157 h22" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<g><circle cx="140" cy="200" r="24" fill="#2a1a12"/><circle cx="140" cy="200" r="10" fill="#d8d2cc"/><circle cx="306" cy="200" r="24" fill="#2a1a12"/><circle cx="306" cy="200" r="10" fill="#d8d2cc"/></g>
+<rect x="344" y="146" width="16" height="10" rx="3" fill="#ffd34d"/>
+<use href="#dogHead" x="244" y="58" width="78" height="72"/>
+<path d="M300 86 q24 -2 34 -14" stroke="#8a5a36" stroke-width="10" fill="none" stroke-linecap="round"/>
+</svg></div>
+</div><svg class="curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H100 V0 Q50 14 0 0z" fill="#b25500"/></svg></header>
+<section><div class="wrap">
+<span class="lvl" style="background:var(--red)">Emergency vet now</span>
+<div class="signs" id="now"></div>
+<span class="lvl" style="background:var(--amber);margin-top:28px">Call your vet today</span>
+<div class="signs" id="soon"></div>
+<p class="src">Sources: AAHA "Help! Is this a pet emergency?" · Zoetis Petcare (Dr. Sharon Campbell, DACVIM) · ASPCA · BluePearl</p>
+</div></section>
+</div>
+
+<style>
+#basics .band{background:linear-gradient(160deg,#11808a,#0a5960)}
+.know{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.know .card{padding:0;overflow:hidden}
+.know .hd{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.know .hd svg{width:46px;height:46px;flex:none;border-radius:14px;padding:9px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.know h3{margin:0}
+.know ul{margin:0;padding:0 18px 18px 38px;color:var(--mute)}
+.know li{margin:5px 0}
+.vet{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.vet label{font-size:14px;font-weight:600;color:var(--mute)}
+.vet input{display:block;margin-top:4px;font:inherit;font-size:16px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 14px;width:100%}
+.cert{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cert .card b{font:600 19px Fredoka,sans-serif;display:block;margin-bottom:4px}
+</style>
+<div id="basics" class="view">
+<header class="band"><div class="wrap">
+<div><div class="kicker">Care basics</div><h1>What every caregiver should know</h1><p>The core knowledge behind looking after dogs and cats, condensed.</p></div>
+<div class="art"><svg viewBox="0 0 400 250" role="img" aria-label="A dog and a cat sitting beside a first aid kit">
+<ellipse cx="200" cy="238" rx="180" ry="10" fill="#000" opacity=".2"/>
+<path d="M60 236 C46 196 58 150 104 146 C150 150 160 196 148 236z" fill="#e3a868"/>
+<path d="M82 236 C80 200 128 200 126 236z" fill="#fbe3c4"/>
+<g fill="#fbe3c4"><ellipse cx="80" cy="234" rx="16" ry="8"/><ellipse cx="128" cy="234" rx="16" ry="8"/></g>
+<path d="M48 214 Q20 206 26 180" stroke="#c98a52" stroke-width="12" fill="none" stroke-linecap="round"/>
+<path d="M70 160 Q104 172 138 160 L134 172 Q104 182 74 172z" fill="#ffcf3f"/>
+<use href="#dogHead" x="44" y="58" width="120" height="110"/>
+<rect x="150" y="150" width="112" height="86" rx="14" fill="#fff"/>
+<rect x="150" y="150" width="112" height="22" rx="10" fill="#e9f5f6"/>
+<path d="M186 150 v-14 h40 v14" stroke="#fff" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<rect x="192" y="182" width="28" height="44" rx="4" fill="#c92f1c"/><rect x="184" y="190" width="44" height="28" rx="4" fill="#c92f1c"/>
+<path d="M336 236 C380 236 392 206 372 186 C364 178 352 186 360 196 C368 210 354 222 330 220z" fill="#e08c44"/>
+<path d="M276 236 C262 204 272 160 318 156 C362 160 370 204 358 236z" fill="#f2a25a"/>
+<path d="M296 236 C294 206 340 206 338 236z" fill="#fff1e6"/>
+<use href="#catHead" x="262" y="68" width="112" height="102"/>
+<g fill="#fff" opacity=".6"><path d="M370 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M26 52 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
+</svg></div>
+</div><svg class="curve" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H100 V0 Q50 14 0 0z" fill="#0a5960"/></svg></header>
+<section><div class="wrap">
+<div class="know" id="know"></div>
+
+<h2 style="margin-top:34px">My emergency info</h2>
+<div class="card">
+<p style="color:var(--mute);font-size:15px">Fill this in before you need it. It's saved only on this device.</p>
+<div class="vet">
+<label>Emergency vet name<input id="v-name" autocomplete="off"></label>
+<label>Emergency vet phone<input id="v-phone" inputmode="tel" autocomplete="off"></label>
+<label>Address<input id="v-addr" autocomplete="off"></label>
+<label>Regular vet<input id="v-reg" autocomplete="off"></label>
+</div>
+</div>
+
+<h2 style="margin-top:34px">Get certified</h2>
+<div class="cert">
+<div class="card"><b>In person · St. Louis</b>Pet Tech instructors teach hands-on pet CPR and first aid locally, including classes at Kennelwood Pet Resorts and Grateful Pets in Soulard. Search for upcoming St. Louis dates at <a href="https://pettech.net">pettech.net</a>.</div>
+<div class="card"><b>Online</b>ProTrainings' Pet First Aid &amp; CPR costs $49.95, takes about 1.5 hours, and the certificate is good for 2 years (<a href="https://www.protrainings.com/courses/pets">protrainings.com</a>). The American Red Cross also has a cat and dog first aid course.</div>
+</div>
+<p class="src">No single body accredits pet CPR courses, so any of these is fine for a sitter profile.</p>
+</div></section>
+</div>
+
+<style>
+#sources .band{background:linear-gradient(160deg,#3a3036,#231c21)}
+.srcs{display:grid;gap:10px;padding:0;list-style:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.srcs li{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.srcs a{font-weight:700;text-decoration:none}
+.srcs span{display:block;font-size:14px;color:var(--mute)}
+.home{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;margin-top:24px}
+.home svg{width:56px;height:56px}
+</style>
+<div id="sources" class="view">
+<header class="band"><div class="wrap" style="padding-bottom:22px">
+<div><div class="kicker">Sources</div><h1>Where this comes from</h1><p>Everything here comes from veterinary sources, checked December 2026. It's a quick reference, not veterinary care.</p></div>
+</div></header>
+<section><div class="wrap">
+<ul class="srcs" id="srclist"></ul>
+<div class="card home"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#c92f1c"/><path d="M28 40s-12-7-12-16a6.5 6.5 0 0 1 12-3.6A6.5 6.5 0 0 1 40 24c0 9-12 16-12 16z" fill="#fff"/></svg><div><b>Add to your Home Screen</b><br><span style="color:var(--mute)">In Safari, tap Share, then Add to Home Screen, and it opens like an app.</span></div></div>
+</div></section>
+</div>
+
+<style>
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;width:min(calc(100% - 20px),620px);background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--line);border-radius:26px;padding:6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));box-shadow:0 10px 30px rgb(40 10 0/.16)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;text-decoration:none;color:var(--mute);font-size:11px;font-weight:700;border-radius:20px;transition:background .2s,color .2s}
+nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current=page]{color:#fff;background:var(--c)}
+</style>
+<nav aria-label="Sections">
+<a href="#emergency" style="--c:var(--red)"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/><path d="M6 12h3l2-3 2 6 2-3h3"/></svg>CPR</a>
+<a href="#vitals" style="--c:var(--blue)"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Vitals</a>
+<a href="#toxins" style="--c:var(--plum)"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3"/><path d="M7.5 14h9"/></svg>Toxins</a>
+<a href="#signs" style="--c:var(--amber)"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>Warning</a>
+<a href="#basics" style="--c:var(--teal)"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="4" cy="13" r="2"/><circle cx="20" cy="13" r="2"/><path d="M12 12c-3 0-5 3-5 5.5 0 1.5 1.5 2.5 3 2l2-.5 2 .5c1.5.5 3-.5 3-2C17 15 15 12 12 12z"/></svg>Basics</a>
+<a href="#sources" style="--c:#3a3036"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg>Sources</a>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const views=['emergency','vitals','toxins','signs','basics','sources'];
+function route(){
+  const h=location.hash.slice(1);const v=views.includes(h)?h:'emergency';
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',(el.id||el.dataset.also)===v));
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+/* CPR coach */
+let ac=null,timer=null,n=0,phase='push',pause=0;
+const beat=$('#beat'),lbl=$('#beatlbl'),go=$('#go'),pushg=[...document.querySelectorAll('.pushg')],arc=$('#arc'),C=326.7;
+function click(hi){
+  if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.value=hi?1320:880;g.gain.setValueAtTime(.35,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.08);
+  o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.09)}catch(e){}
+}
+function tick(){
+  if(phase==='push'){
+    n++;beat.textContent=n;lbl.textContent='Push hard and fast. Let the chest spring back.';click(n===30);
+    arc.style.strokeDashoffset=C*(1-n/30);
+    pushg.forEach(g=>{g.classList.remove('hit');requestAnimationFrame(()=>g.classList.add('hit'))});
+    if(n>=30){phase='breathe';pause=0}
+  }else{
+    pause++;beat.textContent='2';lbl.textContent=pause<=3?'Breathe: close the mouth and give 2 breaths into the nose.':'Get ready to push again…';
+    arc.style.strokeDashoffset=0;
+    if(pause>=4){phase='push';n=0}
+  }
+}
+go.addEventListener('click',()=>{
+  if(timer){clearInterval(timer);timer=null;go.textContent='Start CPR beat';go.setAttribute('aria-pressed','false');beat.textContent='30:2';arc.style.strokeDashoffset=C;lbl.textContent='CPR rhythm coach. Clicks 110 times a minute and tells you when to breathe.';return}
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){ac=null}
+  n=0;phase='push';timer=setInterval(tick,545);tick();go.textContent='Stop';go.setAttribute('aria-pressed','true');
+});
+
+/* vitals */
+const icT='<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',icH='<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',icB='<path d="M4 9h11a3 3 0 1 0-3-3M4 15h14a3 3 0 1 1-3 3M4 12h8"/>';
+const V={
+ dog:[[icT,'#c92f1c','Temperature','°F',98,105,100,102.5],[icH,'#2368d6','Heart rate · small dog','bpm',40,220,90,120],[icH,'#2368d6','Heart rate · medium dog','bpm',40,220,70,110],[icH,'#2368d6','Heart rate · large dog','bpm',40,220,60,90],[icB,'#0d6d74','Breathing at rest','per min',0,50,18,24]],
+ cat:[[icT,'#c92f1c','Temperature','°F',98,105,100,102.5],[icH,'#2368d6','Heart rate','bpm',40,260,150,200],[icB,'#0d6d74','Breathing at rest','per min',0,50,20,30]]
+};
+function drawV(sp){
+  $('#sp-dog').setAttribute('aria-pressed',sp==='dog');$('#sp-cat').setAttribute('aria-pressed',sp==='cat');
+  $('#vbars').innerHTML=V[sp].map(([ic,c,name,u,lo,hi,a,b])=>{const l=(a-lo)/(hi-lo)*100,w=(b-a)/(hi-lo)*100;
+   return `<div class="vcard"><div class="ic" style="background:${c}"><svg viewBox="0 0 24 24">${ic}</svg></div><div class="nm">${name}</div><div class="val">${a}–${b}<small>${u}</small></div><div class="track"><i style="left:${l}%;width:${w}%;background:${c}"></i></div><div class="ends"><span>${lo}</span><span>${hi}</span></div></div>`}).join('');
+}
+$('#sp-dog').addEventListener('click',()=>drawV('dog'));$('#sp-cat').addEventListener('click',()=>drawV('cat'));drawV('dog');
+
+/* tap counter */
+const R={hr:{cat:[150,200],small:[90,120],medium:[70,110],large:[60,90]},rr:{cat:[20,30],small:[18,24],medium:[18,24],large:[18,24]}};
+let taps=0,t0=0,tid=null;const TC=351.9;
+const tapn=$('#tapn'),sub=$('#tapsub'),res=$('#cres'),tarc=$('#tarc');
+function finish(){
+  const m=$('#cmode').value,s=$('#csize').value,rate=taps*(m==='hr'?4:2),[a,b]=R[m][s];
+  const verdict=rate<a?'below the usual range':rate>b?'above the usual range':'in the usual range';
+  res.textContent=`${rate} ${m==='hr'?'beats':'breaths'} a minute: ${verdict} (${a}–${b}).`;
+  res.style.color=rate<a||rate>b?'var(--warn)':'var(--ok)';
+  tapn.textContent='Again';sub.textContent='Timer starts on first tap';taps=0;tid=null;tarc.style.strokeDashoffset=TC;
+}
+$('#tap').addEventListener('click',()=>{
+  if(!tid){taps=0;t0=Date.now();res.textContent='';const secs=$('#cmode').value==='hr'?15:30;
+    tid=setInterval(()=>{const el=(Date.now()-t0)/1000,left=Math.ceil(secs-el);tarc.style.strokeDashoffset=TC*(1-Math.min(el/secs,1));sub.textContent=`${Math.max(left,0)} s left`;if(el>=secs){clearInterval(tid);finish()}},100);}
+  taps++;tapn.textContent=taps;
+});
+
+/* gums */
+const G=[['#f29aa6','Pink','Healthy. Color returns in 1–2 s.','var(--ok)'],['#f4e9e6','Pale or white','Shock, blood loss or anemia. Go now.','var(--bad)'],['#8f97cf','Blue, purple or gray','Not enough oxygen. Go now.','var(--bad)'],['#df2c24','Bright or brick red','Heatstroke or infection. Go now.','var(--bad)'],['#e6cf6c','Yellow','Possible liver problem. Call your vet today.','var(--warn)']];
+$('#gums').innerHTML=G.map(([c,n,t,k])=>`<figure><svg viewBox="70 50 170 90" aria-hidden="true"><use href="#gumHead" width="240" height="150" style="color:${c}"/></svg><figcaption><b><i style="background:${c};box-shadow:0 0 0 1px rgb(0 0 0/.15)"></i>${n}</b>${t}</figcaption></figure>`).join('');
+
+/* toxins */
+const ic={
+ choc:'<rect x="8" y="14" width="44" height="36" rx="5" fill="#6b3e26"/><path d="M8 26h44M8 38h44M22.6 14v36M37.3 14v36" stroke="#8a5536" stroke-width="2.4"/><path d="M34 14 h20 v36 h-6z" fill="#e9e3ff"/><path d="M34 14 h20 v10 h-18z" fill="#c92f1c"/>',
+ xyl:'<rect x="6" y="16" width="48" height="30" rx="7" fill="#7cc6ee"/><rect x="12" y="22" width="36" height="18" rx="4" fill="#e8f6fd"/><text x="30" y="35" text-anchor="middle" font-family="Figtree,sans-serif" font-size="8" font-weight="800" fill="#1b4fb0">SUGAR-FREE</text><rect x="10" y="48" width="40" height="5" rx="2.5" fill="#a9d8f3"/>',
+ grape:'<path d="M30 10 v-6 h8" stroke="#4d7a2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 10 q10 -6 16 2 q-8 6 -16 -2z" fill="#6aa23d"/><g fill="#8b4fb8">'+[[21,20],[35,20],[15,32],[28,32],[42,32],[21,44],[35,44],[28,55]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5"/>`).join('')+'</g><g fill="#c9a2e6">'+[[18,17],[32,17],[12,29],[25,29],[39,29]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')+'</g>',
+ onion:'<path d="M30 6 q4 10 16 22 q10 16 -16 28 q-26 -12 -16 -28 q12 -12 16 -22z" fill="#e9c98c" stroke="#9a6b2e" stroke-width="2"/><path d="M30 14 v40 M22 26 q-6 14 4 26 M38 26 q6 14 -4 26" stroke="#b98a48" stroke-width="1.6" fill="none"/><path d="M30 6 l-3 -4 M30 6 l3 -4" stroke="#6aa23d" stroke-width="3" stroke-linecap="round"/>',
+ nut:'<circle cx="24" cy="34" r="15" fill="#e6cfa0" stroke="#a07c44" stroke-width="2"/><circle cx="20" cy="29" r="4" fill="#f5e6c4"/><circle cx="42" cy="26" r="12" fill="#e6cfa0" stroke="#a07c44" stroke-width="2"/><circle cx="39" cy="22" r="3" fill="#f5e6c4"/>',
+ alc:'<path d="M18 6 h24 l-3 18 a9 9 0 0 1 -18 0z" fill="#fff" opacity=".6"/><path d="M19.5 14 h21 l-1.6 10 a9 9 0 0 1 -17.8 0z" fill="#a8233a"/><path d="M30 33 v16 M20 52 h20" stroke="#8a7f86" stroke-width="3.5" stroke-linecap="round"/>',
+ dough:'<path d="M10 44 q0 -22 20 -24 q20 2 20 24z" fill="#f1dfb8" stroke="#b9925a" stroke-width="2"/><rect x="6" y="42" width="48" height="10" rx="4" fill="#c8a06a"/><g fill="#e2c78f"><circle cx="24" cy="32" r="3"/><circle cx="36" cy="36" r="2.5"/><circle cx="30" cy="26" r="2"/></g>',
+ lily:'<g fill="#ff8a3d" stroke="#c8541c" stroke-width="1.4">'+[0,60,120,180,240,300].map(a=>`<path d="M30 30 q-6 -14 0 -26 q6 12 0 26z" transform="rotate(${a} 30 30)"/>`).join('')+'</g><g stroke="#6b3e26" stroke-width="1.6">'+[20,40,60,80,100].map(a=>`<path d="M30 30 l0 -12" transform="rotate(${a*3.6} 30 30)"/>`).join('')+'</g><circle cx="30" cy="30" r="4" fill="#ffd34d"/>',
+ pill:'<g transform="rotate(-35 30 30)"><rect x="8" y="22" width="44" height="17" rx="8.5" fill="#e4473d"/><path d="M30 22 h13.5 a8.5 8.5 0 0 1 0 17 H30z" fill="#fff" stroke="#e4473d" stroke-width="2"/></g><circle cx="16" cy="48" r="7" fill="#fff" stroke="#bbb" stroke-width="2"/><path d="M11 48 h10" stroke="#bbb" stroke-width="1.6"/>',
+ salt:'<path d="M18 20 h24 l4 34 H14z" fill="#e4e8ee" stroke="#7b8590" stroke-width="2"/><rect x="18" y="10" width="24" height="10" rx="3" fill="#7b8590"/><g fill="#7b8590"><circle cx="25" cy="15" r="1.2"/><circle cx="30" cy="15" r="1.2"/><circle cx="35" cy="15" r="1.2"/></g><text x="30" y="42" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="13" font-weight="700" fill="#7b8590">S</text>'
+};
+const T=[
+ ['choc','#f3e3da','Chocolate & caffeine','Both',1,'Contains theobromine and caffeine. Dark and baking chocolate are the most dangerous.'],
+ ['xyl','#e1f1fb','Xylitol','Dogs',1,'Found in sugar-free gum, candy and some peanut butters. Can drop a dog\'s blood sugar dangerously fast and damage the liver.'],
+ ['grape','#efe3f7','Grapes & raisins','Both',1,'Can cause kidney failure in dogs. Even small amounts are risky.'],
+ ['lily','#ffeadb','True lilies & daylilies','Cats',1,'Every part is toxic, even the pollen and vase water. Without treatment within about 18 hours, kidney damage usually can\'t be reversed.'],
+ ['pill','#fde4e2','Human pain meds','Both',1,'Ibuprofen and naproxen are toxic to both. Acetaminophen (Tylenol) is far worse for cats, where almost any amount counts as toxic.'],
+ ['alc','#f7e1e6','Alcohol','Both',1,'Causes vomiting, loss of coordination and breathing problems. Never give any.'],
+ ['onion','#f8f0dc','Onions, garlic, chives','Both',0,'Damage red blood cells and cause anemia. Watch for them hidden in other foods.'],
+ ['nut','#f6eedc','Macadamia nuts','Dogs',0,'Cause weakness, vomiting, tremors and fever.'],
+ ['dough','#f8efdc','Raw yeast dough','Both',0,'Expands in the stomach and produces alcohol.'],
+ ['salt','#e9edf2','Salt & ice melt','Both',0,'Large amounts can cause sodium poisoning. Wipe paws after walks on salted sidewalks.']
+];
+$('#toxlist').innerHTML=T.map(([i,bg,n,w,hi,d])=>`<div class="card"><div class="tile" style="background:${bg}"><svg viewBox="0 0 60 60" aria-hidden="true">${ic[i]}</svg></div><div><h3>${n}</h3><div class="tags">${hi?'<span class="tag hi">Severe</span>':''}<span class="tag">${w==='Both'?'Dogs & cats':w}</span></div><p>${d}</p></div></div>`).join('');
+
+/* warning signs */
+const iN='<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#c92f1c"/><path d="M18 9 v11 M18 25.5 v1" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>';
+const iS='<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#c76a00"/><path d="M18 10 v8 l5 4" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NOW=['Trouble breathing, choking, or nonstop coughing','Collapse, fainting or sudden extreme weakness','Pale, white, blue or gray gums','Straining to pee with little or nothing coming out, especially male cats','Swollen, hard belly with retching but nothing coming up (possible bloat)','Seizure lasting over 5 minutes, or several in a row','Ate something toxic, even with no symptoms yet','Signs of heatstroke','Heavy bleeding that won\'t stop after 5 minutes of pressure','Eye injury, bulging eye, or squinting with heavy tearing','Hit by a car or a hard fall, even if it seems fine','Can\'t stand or move its back legs'];
+const SOON=['Vomiting or diarrhea more than a few times, or with blood','Not eating for over a day (sooner for cats, puppies and kittens)','Limping that lasts more than a day','Drinking or peeing much more than usual','Whining, shaking or restlessness with no clear reason','Any big change from how this animal normally acts'];
+$('#now').innerHTML=NOW.map(s=>`<div>${iN}<span>${s}</span></div>`).join('');$('#soon').innerHTML=SOON.map(s=>`<div>${iS}<span>${s}</span></div>`).join('');
+
+/* basics */
+const K=[
+ ['#c92f1c','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>','Body & vitals',['Normal temperature, heart rate, breathing and gum color','Where the heart, lungs and stomach sit','How dogs and cats differ (cats hide illness)']],
+ ['#2368d6','<circle cx="9" cy="10" r="1.5"/><circle cx="15" cy="10" r="1.5"/><path d="M8 15q4 3 8 0"/><circle cx="12" cy="12" r="9"/>','Behavior & handling',['Signs of fear, pain and stress: tucked tail, flattened ears, hiding, lip licking','Safe ways to approach, restrain and lift','Hurt animals may bite, even their own family']],
+ ['#c76a00','<path d="M4 13h16l-2 7H6z"/><path d="M8 13q0-6 4-6t4 6"/>','Nutrition',['Feed complete pet food made for the species and life stage','Keep treats to 10% or less of daily calories','Fresh water always, and know the toxic foods']],
+ ['#6b2f7a','<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>','Prevention',['Core vaccines: rabies, distemper and parvo for dogs, plus panleukopenia for cats','Flea, tick and heartworm prevention','Yearly checkups, twice a year for seniors']],
+ ['#0d6d74','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M12 11v5M9.5 13.5h5"/>','First aid kit',['Gauze, non-stick pads, vet wrap, medical tape','Digital thermometer and lubricant','Saline, tweezers, a towel or blanket, a muzzle, vet and poison line numbers']],
+ ['#4a3f45','<path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7z"/><path d="M7 10l7 7"/>','Medicines & hygiene',['How to give pills and liquids, and to never give human meds unless a vet says so','Wash hands and keep sick animals separate','Keep each pet\'s meds and diet notes with you on a sit']]
+];
+$('#know').innerHTML=K.map(([c,p,h,l])=>`<div class="card"><div class="hd"><svg viewBox="0 0 24 24" style="background:${c}" aria-hidden="true">${p}</svg><h3>${h}</h3></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+['v-name','v-phone','v-addr','v-reg'].forEach(id=>{const el=$('#'+id);try{el.value=localStorage.getItem('pfa-'+id)||''}catch(e){}el.addEventListener('input',()=>{try{localStorage.setItem('pfa-'+id,el.value)}catch(e){}})});
+
+const S=[
+ ['2024 RECOVER CPR Guidelines (PubMed)','https://pubmed.ncbi.nlm.nih.gov/38924627/','Evidence-based CPR guidelines for dogs and cats'],
+ ['Cornell Vet: Pet CPR infographic','https://www.vet.cornell.edu/sites/default/files/Final_CRPInfographic_BrandUpdated2024_1.pdf','Hand position by chest shape, rate, breaths'],
+ ['American Heart Association News: CPR for dogs and cats','https://www.heart.org/en/news/2025/04/10/how-dogs-and-cats-can-get-lifesaving-cpr-from-their-owners','30:2 ratio, small-animal technique'],
+ ['ASPCApro: Normal TPR for dogs and cats','https://www.aspcapro.org/sites/default/files/2026-07/tprflyer_aspcapro_2026.pdf','Temperature, pulse and breathing ranges'],
+ ['BluePearl: Checking your pet\'s vitals','https://bluepearlvet.com/pet-blog/checking-your-pets-vitals/','Home vital checks'],
+ ['ASPCA: People foods to avoid feeding your pets','https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets','Toxic foods'],
+ ['FDA: Lilies are toxic to cats','https://www.fda.gov/animalveterinary/resourcesforyou/animalhealthliteracy/ucm206751.htm','Lily toxicity and treatment timing'],
+ ['Pet Poison Helpline','https://www.petpoisonhelpline.com/','Xylitol, acetaminophen, top toxins'],
+ ['AVMA: Household hazards','https://www.avma.org/resources-tools/pet-owners/petcare/household-hazards','Medications and foods that harm pets'],
+ ['AAHA: Is this a pet emergency?','https://www.aaha.org/resources/help-is-this-a-pet-emergency/','Emergency warning signs'],
+ ['BluePearl: Heatstroke in dogs','https://bluepearlvet.com/pet-blog/heatstroke-in-dogs/','Heatstroke signs and response'],
+ ['Royal Veterinary College: Heatstroke','https://rvc.ac.uk/small-animal-vet/teaching-and-research/fact-files/heatstroke-in-dogs-and-cats','Heatstroke in dogs and cats'],
+ ['UC Davis Vet Med: Pets and people food','https://magazine.vetmed.ucdavis.edu/node/1486','Treats at 10% or less of calories']
+];
+$('#srclist').innerHTML=S.map(([t,u,d])=>`<li><a href="${esc(u)}">${esc(t)}</a><span>${esc(d)}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
